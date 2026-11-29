@@ -121,6 +121,7 @@ proxies:
     reality-opts:
       public-key: <PublicKey>
       short-id: <ShortId>
+      support-x25519mlkem768: true
 ```
 
 ## BBR 加速
@@ -208,6 +209,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/afret0/v2ray/master/onekey_3
 - 需要 root 权限与 curl；已在 Ubuntu 24.04、Debian 13 虚拟机上实测全新安装、重装、重启自启、BBR、WARP 分流，并在 Rocky Linux 9 上实测 centos 源兜底安装；
 - 云服务器的安全组需自行放行所选 TCP 端口；
 - 客户端需支持 VLESS + Reality，如 v2rayN、v2rayNG、Shadowrocket、Clash Meta（mihomo）；
+- 脚本镜像的 Xray core 要求客户端握手携带 X25519MLKEM768（抗量子密钥交换）：分享链接已带 `support-x25519mlkem768=true`，`clash.yaml` 已带 `support-x25519mlkem768: true`，mihomo 系（Clash Verge / FlClash 等）凭它开启该握手，指纹须用 chrome；手写 yaml 时在 `reality-opts` 下加该字段即可，sing-box 内核暂不支持；
 - 回落限速需要 Xray-core 支持 `limitFallbackUpload` / `limitFallbackDownload`（旧内核会忽略这两个字段，执行 `update` 升级即可生效）；
 - 候选池 5 个域名已实测支持 TLS 1.3 与 X25519MLKEM768，但网络环境随时会变，脚本每次装机都会在服务器上重新探测；
 - `onekey_3xui.sh` 的面板 API 全链路（随机账密写入、API Token、同参数入站创建、WARP 模板校验、启用接管、分享链接含 pbk/fp）已对真实 3x-ui 3.11.0 容器实测通过，凭据与回落限速值逐项断言原样保留；整机安装流程（root、防火墙、旧容器切换）尚未在 Linux 虚拟机上端到端实测。

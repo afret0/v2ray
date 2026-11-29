@@ -1577,6 +1577,7 @@ proxies:
     reality-opts:
       public-key: ${public_key}
       short-id: ${short_id}
+      support-x25519mlkem768: true
 EOF
 }
 
@@ -1595,6 +1596,7 @@ SNI:         ${hl}${sni}${off}
 Fingerprint: ${hl}${FINGERPRINT}${off}
 PublicKey:   ${hl}${public_key}${off}
 ShortId:     ${hl}${short_id}${off}
+X25519MLKEM768: ${hl}true${off}
 ========================================
 BBR 加速:    ${hl}${bbr_status}${off}
 WARP 分流:   ${hl}${warp_status}${off}
@@ -1612,7 +1614,7 @@ show_result() {
     if [[ $host == *:* ]]; then
         host="[${host}]"
     fi
-    vless_link="vless://${uuid}@${host}:${port}?encryption=none&flow=${FLOW}&security=reality&sni=${sni}&fp=${FINGERPRINT}&pbk=${public_key}&sid=${short_id}&type=tcp#Reality-${server_ip}"
+    vless_link="vless://${uuid}@${host}:${port}?encryption=none&flow=${FLOW}&security=reality&sni=${sni}&fp=${FINGERPRINT}&pbk=${public_key}&sid=${short_id}&support-x25519mlkem768=true&type=tcp#Reality-${server_ip}"
     (umask 077 && render_client_info "" "" >"$INFO_FILE")
     (umask 077 && render_clash_config >"$CLASH_FILE")
     echo
